@@ -36,7 +36,7 @@ function BloodDonationMachine:OnUpdate(slot)
     data.BloodDonationMachineCreepScale = data.BloodDonationMachineCreepScale + 0.05
     if data.BloodDonationMachineCreepScale >= 0.6 then data.BloodDonationMachineCreepScale = 0.6 end
 
-    if slot:GetState() == 2 then
+    if REPENTOGON and slot:GetState() == 2 or data.HasBeenTouched then
         if slot:GetSprite():IsFinished("Initiate") then
             data.SlotTimeout = 0
         end

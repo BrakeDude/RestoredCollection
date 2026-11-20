@@ -632,6 +632,9 @@ function Helpers.TurnEnemyIntoGoldenMachine(enemy, player, rng)
 
 	luckySevenSlotEntity:SetColor(Color(1, 1, 1, 1, 1, 1, 117 / 255), 20, 1, true, false)
 	poof.Color = Color(1, 1, 1, 1, 1, 1, 117 / 255)
+	if not REPENTOGON then
+		table.insert(RestoredCollection.LuckySevenSlotsInRoom, luckySevenSlotEntity)
+	end
 end
 
 ---@param v1 Vector

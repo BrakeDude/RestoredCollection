@@ -27,7 +27,7 @@ end
 function RegularSlot:OnUpdate(slot)
     local data = Helpers.GetData(slot)
 
-    if slot:GetState() == 2 then
+    if REPENTOGON and slot:GetState() == 2 or data.HasBeenTouched then
         if slot:GetSprite():IsFinished("Initiate") then
             data.SlotTimeout = 0
         end

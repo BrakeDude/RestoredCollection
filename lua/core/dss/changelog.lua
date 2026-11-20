@@ -1,5 +1,14 @@
 local modname = "Restored Collection"
 
+DeadSeaScrollsMenu.AddChangelog(modname, "v1.31.8",[[{{FSIZE2}}fixes
+- fixed black screen caused by
+lastest rep+ update
+- fixed some slot machines from
+lucky seven not working in vanilla
+game
+]],
+{"restored", "collection", "", "v1.31.8", "update"}, false, false)
+
 DeadSeaScrollsMenu.AddChangelog(modname, "v1.31.7",[[{{FSIZE2}}fixes
 - fixed not being able to collect
 illusion hearts from restored
