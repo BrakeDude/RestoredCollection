@@ -104,12 +104,14 @@ function BowlOfTears:BowlShoot(player)
 	local state = REPENTOGON and player:GetItemState() == RestoredCollection.Enums.CollectibleType.COLLECTIBLE_BOWL_OF_TEARS or data.HoldingBowl ~= nil
 	if state and data.BowlWaitFrames <= 0 then
 		local idx = player.ControllerIndex
+		if REPENTANCE_PLUS and not REPENTOGON then
+			idx = idx + 1
+		end
 		local left = Input.GetActionValue(ButtonAction.ACTION_SHOOTLEFT,idx)
 		local right = Input.GetActionValue(ButtonAction.ACTION_SHOOTRIGHT,idx)
 		local up = Input.GetActionValue(ButtonAction.ACTION_SHOOTUP,idx)
 		local down = Input.GetActionValue(ButtonAction.ACTION_SHOOTDOWN,idx)
 		local mouseclick = Input.IsMouseBtnPressed(RestoredCollection.Enums.MouseClick.LEFT)
-		local sprite = player:GetSprite()
 		if (left > 0 or right > 0 or down > 0 or up > 0 or mouseclick) then
 			local angle
 			if mouseclick then

@@ -1,5 +1,11 @@
 local modname = "Restored Collection"
 
+DeadSeaScrollsMenu.AddChangelog(modname, "v1.31.9",[[{{FSIZE2}}fixes
+- (vanilla only) fixed bowl of
+tears not working with controllers
+]],
+{"restored", "collection", "", "v1.31.9", "update"}, false, false)
+
 DeadSeaScrollsMenu.AddChangelog(modname, "v1.31.8",[[{{FSIZE2}}fixes
 - fixed black screen caused by
 lastest rep+ update
