@@ -9,6 +9,34 @@ function LuckySevenTears:OnTearInit(tear)
     local player = Helpers.GetPlayerFromTear(tear)
 
     if not player:HasCollectible(RestoredCollection.Enums.CollectibleType.COLLECTIBLE_LUCKY_SEVEN) then return end
+    if not Helpers.DoesPlayerHaveRightAmountOfPickups(player) then return end
+    
+    local tearData = Helpers.GetData(tear)
+
+    local rng = RNG()
+    rng:SetSeed(tear.InitSeed, 35)
+
+    local chance = Helpers.GetLuckySevenTearChance(player)
+
+    if rng:RandomInt(100) <= chance then
+        tearData.IsLuckySevenTear = true
+        local sparkle = Isaac.Spawn(EntityType.ENTITY_EFFECT,
+            RestoredCollection.Enums.Entities.LUCKY_SEVEN_TEAR_SPARKLES.Variant, 0, tear.Position, Vector.Zero, tear)
+        :ToEffect()
+        sparkle.Parent = tear
+        sparkle:FollowParent(tear)
+        sparkle.DepthOffset = 15
+        sparkle.SpriteScale = Vector(1, 1) * player:GetTearHitParams(WeaponType.WEAPON_TEARS, 1, 1, nil).TearScale
+    end
+end
+
+---@param tear EntityTear
+function LuckySevenTears:OnTearInitNew(tear)
+    if tear.SpawnerType ~= EntityType.ENTITY_PLAYER and not (tear.Parent or tear.SpawnerEntity) then return end
+
+    local player = Helpers.GetPlayerFromTear(tear)
+
+    if not player:HasCollectible(RestoredCollection.Enums.CollectibleType.COLLECTIBLE_LUCKY_SEVEN) then return end
 
     local tearData = Helpers.GetData(tear)
 
@@ -29,6 +57,7 @@ function LuckySevenTears:OnTearInit(tear)
         tear.CollisionDamage = tear.CollisionDamage * Helpers.GetLuckySevenDamageMult(player)
     end
 end
+
 RestoredCollection:AddCallback(ModCallbacks.MC_POST_FIRE_TEAR, LuckySevenTears.OnTearInit)
 
 ---@param tear EntityTear
@@ -75,7 +104,7 @@ function LuckySevenTears:OnTearCollision(tear, collider)
     Helpers.TurnEnemyIntoGoldenMachine(collider, player, rng)
 end
 
---RestoredCollection:AddCallback(ModCallbacks.MC_PRE_TEAR_COLLISION, LuckySevenTears.OnTearCollision)
+RestoredCollection:AddCallback(ModCallbacks.MC_PRE_TEAR_COLLISION, LuckySevenTears.OnTearCollision)
 
 ---@param entity Entity
 ---@param amount number
@@ -98,4 +127,4 @@ function LuckySevenTears:LuckySevenDamage(entity, amount, damageFlags, source, c
     end
 end
 
-RestoredCollection:AddCallback(ModCallbacks.MC_ENTITY_TAKE_DMG, LuckySevenTears.LuckySevenDamage)
+--RestoredCollection:AddCallback(ModCallbacks.MC_ENTITY_TAKE_DMG, LuckySevenTears.LuckySevenDamage)

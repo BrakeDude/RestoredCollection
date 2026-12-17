@@ -1,5 +1,12 @@
 local modname = "Restored Collection"
 
+DeadSeaScrollsMenu.AddChangelog(modname, "v1.31.10",[[{{FSIZE2}}fixes
+- fixed bombs from mod not working
+- fixed stone bombs incorrectly
+scaling shockwave damage
+]],
+{"restored", "collection", "", "v1.31.10", "update"}, false, false)
+
 DeadSeaScrollsMenu.AddChangelog(modname, "v1.31.9",[[{{FSIZE2}}fixes
 - (vanilla only) fixed bowl of
 tears not working with controllers

@@ -39,6 +39,8 @@ else
 	end
 	RestoredCollection:AddCallback(ModCallbacks.MC_POST_PLAYER_INIT, LuckySeven.OnPlayerInit)
 
+    ---@param player EntityPlayer
+    ---@param cache integer|CacheFlag
 	function LuckySeven:Coins(player, cache)
 		if player.Parent ~= nil then return end
 		if player:GetPlayerType() == PlayerType.PLAYER_THESOUL_B then

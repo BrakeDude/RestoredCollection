@@ -35,7 +35,7 @@ function StoneBombs:StoneRocketExplode(rocket)
         local data = Helpers.GetData(rocket)
         if data.StoneRocket then
 			for _, dir in pairs(directions) do
-				CustomShockwaveAPI:SpawnCustomCrackwave(rocket.Position, player, 30, dir, 2, player.Damage * 5, player.Damage * 10)
+				CustomShockwaveAPI:SpawnCustomCrackwave(rocket.Position, player, 30, dir, 2, player.Damage * 5, 10)
 			end
         end
     end
@@ -86,13 +86,13 @@ RestoredCollection:AddCallback(ModCallbacks.MC_POST_BOMB_UPDATE, StoneBombs.Bomb
 
 function StoneBombs:SB_Explode(bomb, player)
 	for _, dir in pairs(directions) do
-		CustomShockwaveAPI:SpawnCustomCrackwave(bomb.Position, player, 30, dir, 2, bomb.ExplosionDamage / 2, bomb.ExplosionDamage)
+		CustomShockwaveAPI:SpawnCustomCrackwave(bomb.Position, player, 30, dir, 2, bomb.ExplosionDamage / 2, 10)
 	end
 end
 
 RestoredCollection:AddCallback("ON_EDITH_STOMP_EXPLOSION", function(_, player, bombDamage, position, radius, hasBombs, isGigaBomb, isScatterBomb)
 	for _, dir in pairs(directions) do
-		CustomShockwaveAPI:SpawnCustomCrackwave(position, player, 30, dir, 2, bombDamage / 2, bombDamage)
+		CustomShockwaveAPI:SpawnCustomCrackwave(position, player, 30, dir, 2, bombDamage / 2, 10)
 	end
 end, { Item = RestoredCollection.Enums.CollectibleType.COLLECTIBLE_STONE_BOMBS })
 

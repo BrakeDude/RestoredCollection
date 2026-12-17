@@ -1,8 +1,8 @@
-local localversion = 1.3
+local localversion = 1.4
 
 local function Log(str)
-    print(str)
-    Isaac.DebugString(str)
+	print(str)
+	Isaac.DebugString(str)
 end
 
 local function load()
@@ -62,17 +62,20 @@ local function load()
 		step,
 		angle,
 		delay,
-		limit,
 		damage,
 		damageIncrement,
 		tearFlags,
 		minradius,
 		maxradius,
-		rng
+		rng,
+		limit
 	)
-		limit = limit or -1
-		if limit == 0 then
-			return
+		if type(limit) == "number" then
+			if limit <= 0 then
+				return
+			else
+				limit = limit - 1
+			end
 		end
 		angle = angle or 0
 		delay = delay or 0
@@ -82,7 +85,6 @@ local function load()
 		damageIncrement = damageIncrement or 0
 		minradius = minradius or 0
 		maxradius = maxradius or 0
-		limit = limit > 0 and (limit - 1) or limit
 		rng = rng or spawner:GetDropRNG()
 		scheduleForUpdate(function()
 			local room = Game():GetRoom()
@@ -140,13 +142,13 @@ local function load()
 					step,
 					angle,
 					delay,
-					limit,
 					damage + damageIncrement,
 					damageIncrement,
 					tearFlags,
 					minradius,
 					maxradius,
-					rng
+					rng,
+					limit
 				)
 			end
 		end, delay)
@@ -177,6 +179,7 @@ local function load()
 			end
 		end
 	end
+
 	CustomShockwaveAPI:AddCallback(
 		ModCallbacks.MC_POST_EFFECT_UPDATE,
 		CustomShockwaveAPI.UpdateCustomRockExplosion,
@@ -186,6 +189,7 @@ local function load()
 	function CustomShockwaveAPI:ModReset()
 		CustomShockwaveAPI.Loaded = false
 	end
+
 	CustomShockwaveAPI:AddCallback(ModCallbacks.MC_PRE_MOD_UNLOAD, CustomShockwaveAPI.ModReset)
 
 	function CustomShockwaveAPI:ModLoad()
@@ -194,6 +198,7 @@ local function load()
 			CustomShockwaveAPI.Loaded = true
 		end
 	end
+
 	CustomShockwaveAPI:AddCallback(
 		REPENTOGON and ModCallbacks.MC_POST_MODS_LOADED or ModCallbacks.MC_POST_GAME_STARTED,
 		CustomShockwaveAPI.ModLoad
@@ -207,11 +212,11 @@ if CustomShockwaveAPI then
 		else
 			Log(
 				"["
-					.. CustomShockwaveAPI.Name
-					.. "] Found old script V"
-					.. CustomShockwaveAPI.Version
-					.. ". Replacing with V"
-					.. localversion
+				.. CustomShockwaveAPI.Name
+				.. "] Found old script V"
+				.. CustomShockwaveAPI.Version
+				.. ". Replacing with V"
+				.. localversion
 			)
 		end
 		CustomShockwaveAPI = nil

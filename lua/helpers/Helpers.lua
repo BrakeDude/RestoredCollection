@@ -657,7 +657,7 @@ function Helpers.DoesLaserHitEntity(laser, entity)
 	---@type VectorList
 	---@diagnostic disable-next-line: assign-type-mismatch
 	local samplePoints = laser:GetSamples()
-	print(samplePoints, samplePoints.Size)
+	
 	local laserSize = laser.Size
 
 	--From https://math.stackexchange.com/questions/190111/how-to-check-if-a-point-is-inside-a-rectangle
@@ -734,7 +734,9 @@ end
 ---@param tear EntityTear | EntityLaser | EntityBomb | EntityKnife
 ---@return EntityPlayer?, boolean
 function Helpers.GetPlayerFromTear(tear)
-	for _, entity in ipairs({tear.Parent, tear.SpawnerEntity}) do
+	local parent, spawner = tear.Parent, tear.SpawnerEntity
+	local tab = {parent, spawner}
+	for k, entity in pairs(tab) do
 		local check, isFamiliar = GetParent(entity)
 		if check then
 			if isFamiliar then
